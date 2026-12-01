@@ -1,0 +1,29 @@
+/* Generated from src/lib/content.js FLAVOURS: page colours per flavour and theme. */
+html[data-flavour="mango"] {
+  --bg: #ffb22e; --ink: #2a1500; --ink-2: rgba(42,21,0,0.74); --line: #2a1500; --accent: #2a1500; --on-accent: #ffb22e; --soft: rgba(255,255,255,0.28); --glow: #ffb22e; --deep: #2a1a06;
+}
+html[data-flavour="mango"][data-theme="dark"] {
+  --bg: #2a1a06; --ink: #f7f2ea; --ink-2: rgba(247,242,234,0.72); --line: #ffb22e; --accent: #ffb22e; --on-accent: #2a1a06; --soft: rgba(255,178,46,0.1);
+}
+html[data-flavour="guava"] {
+  --bg: #ff7a93; --ink: #2d0710; --ink-2: rgba(45,7,16,0.74); --line: #2d0710; --accent: #2d0710; --on-accent: #ff7a93; --soft: rgba(255,255,255,0.28); --glow: #ff7a93; --deep: #2c0c16;
+}
+html[data-flavour="guava"][data-theme="dark"] {
+  --bg: #2c0c16; --ink: #f7f2ea; --ink-2: rgba(247,242,234,0.72); --line: #ff7a93; --accent: #ff7a93; --on-accent: #2c0c16; --soft: rgba(255,122,147,0.1);
+}
+html[data-flavour="khatta"] {
+  --bg: #b693e6; --ink: #1d0a33; --ink-2: rgba(29,10,51,0.74); --line: #1d0a33; --accent: #1d0a33; --on-accent: #b693e6; --soft: rgba(255,255,255,0.28); --glow: #c3a2f2; --deep: #1f1031;
+}
+html[data-flavour="khatta"][data-theme="dark"] {
+  --bg: #1f1031; --ink: #f7f2ea; --ink-2: rgba(247,242,234,0.72); --line: #c3a2f2; --accent: #c3a2f2; --on-accent: #1f1031; --soft: rgba(195,162,242,0.1);
+}
+html[data-flavour="nimbu"] {
+  --bg: #dcec72; --ink: #1b2203; --ink-2: rgba(27,34,3,0.74); --line: #1b2203; --accent: #1b2203; --on-accent: #dcec72; --soft: rgba(255,255,255,0.28); --glow: #dcec72; --deep: #18200a;
+}
+html[data-flavour="nimbu"][data-theme="dark"] {
+  --bg: #18200a; --ink: #f7f2ea; --ink-2: rgba(247,242,234,0.72); --line: #dcec72; --accent: #dcec72; --on-accent: #18200a; --soft: rgba(220,236,114,0.1);
+}
+.fl-mango { --f-bg: #ffb22e; --f-ink: #2a1500; --f-can: #ff9f1c; --f-band: #2a1500; --f-glow: #ffb22e; --f-deep: #2a1a06; }
+.fl-guava { --f-bg: #ff7a93; --f-ink: #2d0710; --f-can: #ff4f73; --f-band: #2d0710; --f-glow: #ff7a93; --f-deep: #2c0c16; }
+.fl-khatta { --f-bg: #b693e6; --f-ink: #1d0a33; --f-can: #5a2a8c; --f-band: #f2e8ff; --f-glow: #c3a2f2; --f-deep: #1f1031; }
+.fl-nimbu { --f-bg: #dcec72; --f-ink: #1b2203; --f-can: #c8e04a; --f-band: #1b2203; --f-glow: #dcec72; --f-deep: #18200a; }
