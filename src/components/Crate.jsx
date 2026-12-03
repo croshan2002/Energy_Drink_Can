@@ -37,6 +37,7 @@ export default function Crate({ flavour }) {
   return (
     <section id="buy" className="band" aria-labelledby="buy-title">
       <div className="band__head">
+        <p className="eyebrow glass">Order</p>
         <h2 id="buy-title" className="h2">
           Build a crate of {N}
         </h2>
@@ -69,7 +70,7 @@ export default function Crate({ flavour }) {
         </div>
 
         <div className="crate__side">
-          <div className="adders" role="group" aria-label="Add a can">
+          <div className="adders glass" role="group" aria-label="Add a can">
             {FLAVOURS.map((f) => (
               <button key={f.id} className={`add fl-${f.id}`} onClick={() => add(f.id)} disabled={full}>
                 <span className="pick__dot" aria-hidden="true" />
@@ -96,7 +97,7 @@ export default function Crate({ flavour }) {
             <p className="crate__mix">{mix.map(([f, n]) => `${n} ${f.short}`).join(', ')}</p>
           )}
 
-          <div className="crate__buy">
+          <div className="crate__buy glass">
             <p className="price">{inr(PRODUCT.cratePrice)}</p>
             <button
               className="btn"

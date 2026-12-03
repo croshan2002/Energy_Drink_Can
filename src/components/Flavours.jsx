@@ -5,6 +5,7 @@ export default function Flavours({ flavour, onPick }) {
   return (
     <section id="flavours" className="band" aria-labelledby="flavours-title">
       <div className="band__head">
+        <p className="eyebrow glass">The range</p>
         <h2 id="flavours-title" className="h2">
           Four flavours, same {PRODUCT.caffeineMg} mg kick
         </h2>

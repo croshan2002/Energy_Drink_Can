@@ -30,12 +30,15 @@ export default function Hero({ theme, mounted, flavour, onPick }) {
         )}
       </div>
       <div className="hero__copy">
+        <p className="eyebrow glass">
+          New · Made in India · {PRODUCT.caffeineMg} mg caffeine
+        </p>
         <h1 id="hero-title" className="hero__title">
           PATAKA <span>Energy</span>
         </h1>
         <p className="hero__summary">{PRODUCT.summary}</p>
         <div className="hero__controls">
-          <div className="picker" role="group" aria-label="Flavour">
+          <div className="picker glass" role="group" aria-label="Flavour">
             {FLAVOURS.map((f) => (
               <button
                 key={f.id}

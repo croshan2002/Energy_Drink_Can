@@ -7,6 +7,7 @@ export default function Faq() {
   return (
     <section id="faq" className="band" aria-labelledby="faq-title">
       <div className="band__head">
+        <p className="eyebrow glass">FAQ</p>
         <h2 id="faq-title" className="h2">
           Questions people ask about PATAKA
         </h2>

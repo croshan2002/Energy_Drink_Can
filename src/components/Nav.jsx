@@ -16,7 +16,7 @@ const go = (id) => (e) => {
 export default function Nav({ onToggleTheme, theme }) {
   const label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'
   return (
-    <header className="nav">
+    <header className="nav glass">
       <a className="skip" href="#main">
         Skip to content
       </a>

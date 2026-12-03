@@ -15,12 +15,13 @@ export default function Label({ flavour }) {
   return (
     <section id="label" className="band" aria-labelledby="label-title">
       <div className="band__head">
+        <p className="eyebrow glass">The fine print</p>
         <h2 id="label-title" className="h2">
           What is in a can of {f.name}
         </h2>
         <p className="lede">The back of the can, printed big. It follows the flavour you poured.</p>
       </div>
-      <div className="label">
+      <div className="label glass">
         <table className="nutri">
           <caption>Nutrition information (approx.)</caption>
           <thead>

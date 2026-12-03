@@ -1,8 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.jsx'
-import '@fontsource/dela-gothic-one/latin-400.css'
-import '@fontsource-variable/familjen-grotesk/wght.css'
+import '@fontsource-variable/unbounded/wght.css'
+import '@fontsource-variable/manrope/wght.css'
 import './flavours.css'
 import './styles.css'
 

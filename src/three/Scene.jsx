@@ -7,39 +7,9 @@ import { FLAVOURS, FLAVOUR_BY_ID } from '../lib/content'
 import { scene, prefersReducedMotion } from '../lib/store'
 import { fizz } from '../lib/sound'
 import { loadLabels } from './labels'
+import { R, HALF, wallGeo, seamGeo, lidGeo, baseGeo, tabGeo, rivetGeo, TAB_Y, canMaterials } from './can'
 
-const R = 0.29 // can radius
-const BODY = 1.08 // printed body height
-const HALF = 0.66 // collider half height (body + rims)
-
-/* ---------------- shared geometry and materials ---------------- */
-const bodyGeo = new THREE.CylinderGeometry(R, R, BODY, 48, 1, true, Math.PI)
-// Shoulder + lid, and the domed base, as lathes (metal).
-const topGeo = (() => {
-  const p = [
-    [R, 0],
-    [R * 0.97, 0.06],
-    [R * 0.84, 0.17],
-    [R * 0.83, 0.2],
-    [R * 0.86, 0.215],
-    [R * 0.8, 0.225],
-    [R * 0.78, 0.2],
-    [0, 0.2],
-  ].map(([x, y]) => new THREE.Vector2(x, y))
-  return new THREE.LatheGeometry(p, 48)
-})()
-const baseGeo = (() => {
-  const p = [
-    [0, -0.07],
-    [R * 0.7, -0.09],
-    [R * 0.86, -0.12],
-    [R * 0.97, -0.06],
-    [R, 0],
-  ].map(([x, y]) => new THREE.Vector2(x, y))
-  return new THREE.LatheGeometry(p, 48)
-})()
-const tabGeo = new THREE.BoxGeometry(0.18, 0.012, 0.09)
-const metal = new THREE.MeshStandardMaterial({ color: '#d9dadf', metalness: 1, roughness: 0.28 })
+const mats = () => canMaterials()
 
 /* ---------------- splash particles ---------------- */
 const MAX_DROPS = 260
@@ -114,10 +84,21 @@ function Can({ can, labels, onGone }) {
   const group = useRef()
   const state = useRef({ shake: 0, burst: false, kicked: 0, leaving: 0 })
   const f = FLAVOUR_BY_ID[can.flavour]
-  const labelMat = useMemo(
-    () => new THREE.MeshStandardMaterial({ map: labels[can.flavour], metalness: 0.55, roughness: 0.32 }),
-    [labels, can.flavour]
-  )
+  const labelMat = useMemo(() => {
+    const { map, orm } = labels[can.flavour]
+    return new THREE.MeshPhysicalMaterial({
+      map,
+      roughnessMap: orm,
+      metalnessMap: orm,
+      roughness: 1,
+      metalness: 1,
+      clearcoat: 1,
+      clearcoatRoughness: 0.14,
+      side: THREE.DoubleSide,
+    })
+  }, [labels, can.flavour])
+  const { metal, lid, tab } = mats()
+  const tabTurn = useMemo(() => Math.random() * Math.PI * 2, [])
 
   useFrame((_, dt) => {
     const s = state.current
@@ -183,10 +164,14 @@ function Can({ can, labels, onGone }) {
         }}
         onPointerOut={() => (document.body.style.cursor = '')}
       >
-        <mesh geometry={bodyGeo} material={labelMat} castShadow />
-        <mesh geometry={topGeo} material={metal} position={[0, BODY / 2, 0]} />
-        <mesh geometry={baseGeo} material={metal} position={[0, -BODY / 2, 0]} />
-        <mesh geometry={tabGeo} material={metal} position={[0.04, BODY / 2 + 0.235, 0]} rotation={[0, 0.3, 0]} />
+        <mesh geometry={wallGeo} material={labelMat} castShadow />
+        <mesh geometry={seamGeo} material={metal} />
+        <mesh geometry={lidGeo} material={lid} rotation={[0, tabTurn, 0]} />
+        <mesh geometry={baseGeo} material={metal} />
+        <group position={[0, TAB_Y, 0]} rotation={[0, tabTurn, 0]}>
+          <mesh geometry={tabGeo} material={tab} />
+          <mesh geometry={rivetGeo} material={tab} position={[0, 0.004, 0]} />
+        </group>
       </group>
     </RigidBody>
   )
@@ -273,6 +258,10 @@ function Lights({ theme, flavour }) {
         <Lightformer form="rect" intensity={theme === 'dark' ? 1.2 : 2.4} position={[0, 4, 6]} scale={[12, 3, 1]} />
         <Lightformer form="rect" intensity={theme === 'dark' ? 2 : 1.5} color={f.glow} position={[-6, 0, 2]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
         <Lightformer form="rect" intensity={1} position={[6, -2, 2]} rotation-y={-Math.PI / 2} scale={[8, 1, 1]} />
+        {/* Tall softbox strips: the long specular lines that make a can read as a can. */}
+        <Lightformer form="rect" intensity={theme === 'dark' ? 1.4 : 2.2} position={[-3, 0, 5]} scale={[0.6, 14, 1]} />
+        <Lightformer form="rect" intensity={theme === 'dark' ? 0.8 : 1.4} position={[3.5, 0, 5]} scale={[0.35, 14, 1]} />
+        <Lightformer form="ring" intensity={theme === 'dark' ? 1 : 1.6} position={[0, 7, 2]} rotation-x={Math.PI / 2} scale={4} />
       </Environment>
     </>
   )

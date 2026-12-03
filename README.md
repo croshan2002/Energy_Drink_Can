@@ -39,7 +39,8 @@ VITE_SITE_URL=https://your-domain.com npm run build
 | --- | --- |
 | `@react-three/rapier` rigid bodies: cylinder colliders, walls sized to the viewport, impulses and torques for shake and burst, physics paused when the hero is off screen | `src/three/Scene.jsx` |
 | Instanced splash particles (pooled, ballistic) | `Splash` in `Scene.jsx` |
-| Can labels drawn to a CanvasTexture with the web fonts | `src/three/labels.js` |
+| Realistic 250 ml slim can modelled from real dimensions (53 × 134.7 mm): domed base, necked shoulder, double-seam lip, countersunk lid with score line, rivet and pull tab | `src/three/can.js` |
+| Can artwork drawn to a CanvasTexture with the web fonts, plus a roughness/metalness map so unprinted areas read as bare aluminium under a clear varnish | `src/three/labels.js` |
 | Full-page liquid wipe: a fixed SVG wave behind all content that hands off to the new CSS theme with no visible seam, and can be interrupted mid-pour | `src/components/LiquidWipe.jsx` |
 | Per-flavour × per-theme CSS variables generated from content | `src/flavours.css` |
 
