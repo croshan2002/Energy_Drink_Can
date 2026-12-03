@@ -14,9 +14,22 @@ const H = Math.round(PRINT_TOP * PX)
 const y = (mm) => (1 - mm / PRINT_TOP) * H // canvas y for a height on the can (mm from the bottom)
 
 const DISPLAY = '"Unbounded Variable", "Arial Black", sans-serif'
+const BRAND = '"Racing Sans One", "Arial Black", sans-serif' // the wordmark face
 const TEXT = '"Manrope Variable", Arial, sans-serif'
 
 const mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString()
+
+// The lightning bolt from the logo, centred on (cx, cy), r = half its height.
+const BOLT = new Path2D('M36 3L11 37h17l-5 24 30-36H35z')
+function bolt(g, cx, cy, r, fill) {
+  g.save()
+  g.translate(cx, cy)
+  g.scale(r / 29, r / 29)
+  g.translate(-32, -32)
+  g.fillStyle = fill
+  g.fill(BOLT)
+  g.restore()
+}
 
 function spark(g, cx, cy, r, fill) {
   g.beginPath()
@@ -123,11 +136,14 @@ function draw(f) {
   m.stroke()
 
   // Front: the wordmark up the can, the flavour beside it.
-  upText(g, 'PATAKA', W * 0.47, y(64), `900 150px ${DISPLAY}`, y(17) - y(111), dark, 4)
-  upText(g, f.name.toUpperCase(), W * 0.565, y(64), `700 40px ${DISPLAY}`, y(26) - y(102), dark, 2)
+  // Wordmark: racing italic, with a foil drop shadow offset behind it.
+  upText(g, 'BIJLI', W * 0.455 + 9, y(64) + 9, `290px ${BRAND}`, y(17) - y(104), '#e9e9ec', 6)
+  upText(m, 'BIJLI', W * 0.455 + 9, y(64) + 9, `290px ${BRAND}`, y(17) - y(104), FOIL, 6)
+  upText(g, 'BIJLI', W * 0.455, y(64), `290px ${BRAND}`, y(17) - y(104), dark, 6)
+  upText(g, f.name.toUpperCase(), W * 0.575, y(64), `700 40px ${DISPLAY}`, y(26) - y(102), dark, 2)
   // "ENERGY" capsule
   g.save()
-  g.translate(W * 0.395, y(86))
+  g.translate(W * 0.36, y(86))
   g.rotate(-Math.PI / 2)
   g.fillStyle = dark
   g.beginPath()
@@ -141,8 +157,8 @@ function draw(f) {
   g.fillText('ENERGY', 3, 1)
   g.restore()
   // Foil spark at the top of the front.
-  spark(g, W * 0.5, y(108), 34, '#ececee')
-  spark(m, W * 0.5, y(108), 34, FOIL)
+  bolt(g, W * 0.5, y(110), 40, '#ececee')
+  bolt(m, W * 0.5, y(110), 40, FOIL)
   // Caffeine callout low on the front.
   g.save()
   g.fillStyle = dark
@@ -155,9 +171,9 @@ function draw(f) {
   // Back panel: small horizontal print, like a real can.
   const bx = W * 0.04
   g.fillStyle = dark
-  g.font = `800 26px ${DISPLAY}`
+  g.font = `34px ${BRAND}`
   g.textAlign = 'left'
-  g.fillText('PATAKA', bx, y(102))
+  g.fillText('BIJLI', bx, y(102))
   g.font = `600 16px ${TEXT}`
   const lines = [
     'Carbonated energy drink',
@@ -199,7 +215,7 @@ function draw(f) {
   g.font = `700 15px ${TEXT}`
   g.textAlign = 'center'
   g.letterSpacing = '8px'
-  for (let i = 0; i < 4; i++) g.fillText('PATAKA ENERGY', W * (0.125 + i * 0.25), y(124))
+  for (let i = 0; i < 4; i++) g.fillText('BIJLI ENERGY', W * (0.125 + i * 0.25), y(124))
   g.letterSpacing = '0px'
 
   // Bare aluminium: the top edge of the neck and the bottom taper.
@@ -224,6 +240,7 @@ export async function loadLabels() {
   try {
     await Promise.all([
       document.fonts.load(`900 150px ${DISPLAY}`),
+      document.fonts.load(`190px ${BRAND}`),
       document.fonts.load(`700 30px ${TEXT}`),
     ])
   } catch {

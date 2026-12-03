@@ -52,7 +52,7 @@ export default function App() {
     const next = readTheme() === 'dark' ? 'light' : 'dark'
     document.documentElement.dataset.theme = next
     try {
-      localStorage.setItem('pataka-theme', next)
+      localStorage.setItem('bijli-theme', next)
     } catch {
       /* private mode: theme just isn't remembered */
     }

@@ -8,7 +8,7 @@
       // Set the theme before first paint so there is no flash.
       ;(function () {
         var t
-        try { t = localStorage.getItem('pataka-theme') } catch (e) {}
+        try { t = localStorage.getItem('bijli-theme') } catch (e) {}
         if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         document.documentElement.dataset.theme = t
         var m = document.querySelector('meta[name="theme-color"]')

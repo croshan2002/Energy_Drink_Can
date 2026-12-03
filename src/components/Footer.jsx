@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <p className="footer__mark" aria-hidden="true">
-        PATAKA
+        BIJLI
       </p>
       <address>
         {BRAND.legalName}, {BRAND.city}, India. Write to <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>

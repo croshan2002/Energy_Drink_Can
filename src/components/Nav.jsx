@@ -20,11 +20,11 @@ export default function Nav({ onToggleTheme, theme }) {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <a className="logo" href="#top" onClick={go('top')} aria-label="PATAKA home">
+      <a className="logo" href="#top" onClick={go('top')} aria-label="BIJLI home">
         <svg className="logo__burst" viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M32 6l5 15 15-6-8 14 15 5-15 5 8 14-15-6-5 15-5-15-15 6 8-14-15-5 15-5-8-14 15 6z" />
+          <path d="M36 3L11 37h17l-5 24 30-36H35z" />
         </svg>
-        PATAKA
+        BIJLI
       </a>
       <nav className="nav__links" aria-label="Sections">
         {LINKS.map(([id, l]) => (

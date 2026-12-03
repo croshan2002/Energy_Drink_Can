@@ -8,18 +8,18 @@ export const SITE_URL = (
 export const LAST_UPDATED = '2026-12-02'
 
 export const BRAND = {
-  name: 'PATAKA',
-  legalName: 'Pataka Beverages Pvt. Ltd.',
+  name: 'BIJLI',
+  legalName: 'Bijli Beverages Pvt. Ltd.',
   city: 'Coimbatore',
   country: 'IN',
-  email: 'hello@pataka.example',
+  email: 'hello@bijli.example',
 }
 
 export const PRODUCT = {
-  name: 'PATAKA Energy',
+  name: 'BIJLI Energy',
   tagline: 'Indian-flavoured energy drink',
   summary:
-    'PATAKA Energy is a 250 ml carbonated energy drink made in India, with 72 mg of caffeine per can and four flavours: Alphonso Mango, Guava Chilli, Kala Khatta and a zero-sugar Nimbu. One can costs ₹50; a mixed crate of 12 costs ₹540.',
+    'BIJLI Energy is a 250 ml carbonated energy drink made in India, with 72 mg of caffeine per can and four flavours: Alphonso Mango, Guava Chilli, Kala Khatta and a zero-sugar Nimbu. One can costs ₹50; a mixed crate of 12 costs ₹540.',
   volumeMl: 250,
   caffeineMg: 72,
   canPrice: 50,
@@ -119,15 +119,15 @@ export const ORDER_STEPS = [
 
 export const FAQ = [
   {
-    q: 'How much caffeine is in a can of PATAKA Energy?',
+    q: 'How much caffeine is in a can of BIJLI Energy?',
     a: '72 mg in every 250 ml can, in all four flavours, including Nimbu Zero. That is about the same as a small cup of filter coffee.',
   },
   {
-    q: 'Which PATAKA flavour has no sugar?',
+    q: 'Which BIJLI flavour has no sugar?',
     a: 'Nimbu Zero. It is sweetened with sucralose and has 3 kcal a can. Alphonso Mango has 13 g of sugar a can; Guava Chilli and Kala Khatta have 12 g.',
   },
   {
-    q: 'Can children drink PATAKA?',
+    q: 'Can children drink BIJLI?',
     a: 'No. Like every caffeinated energy drink, the label says it is not recommended for children, pregnant or lactating women, or people sensitive to caffeine.',
   },
   {
@@ -135,11 +135,11 @@ export const FAQ = [
     a: 'The label advises no more than two cans a day, and not mixed with alcohol. If you have a health condition, ask your doctor first.',
   },
   {
-    q: 'Is PATAKA vegetarian?',
+    q: 'Is BIJLI vegetarian?',
     a: 'Yes. All four flavours carry the green vegetarian mark. The taurine is made synthetically, not from animals.',
   },
   {
-    q: 'How much does PATAKA cost?',
+    q: 'How much does BIJLI cost?',
     a: '₹50 for one 250 ml can. A crate of 12 in any mix of flavours costs ₹540, which works out to ₹45 a can, with free delivery in India.',
   },
   {

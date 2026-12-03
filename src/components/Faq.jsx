@@ -9,7 +9,7 @@ export default function Faq() {
       <div className="band__head">
         <p className="eyebrow glass">FAQ</p>
         <h2 id="faq-title" className="h2">
-          Questions people ask about PATAKA
+          Questions people ask about BIJLI
         </h2>
       </div>
       <div className="faq">

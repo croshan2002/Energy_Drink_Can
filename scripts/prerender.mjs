@@ -14,7 +14,7 @@ const { SITE_URL, BRAND, PRODUCT, FLAVOURS, FAQ, ORDER_STEPS, NUTRITION_BASE, IN
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
 const title = `${PRODUCT.name}: 72 mg caffeine, Indian flavours, ₹50 a can | ${BRAND.name}`
-const description = `PATAKA Energy is a 250 ml Indian energy drink with ${PRODUCT.caffeineMg} mg caffeine in Alphonso Mango, Guava Chilli, Kala Khatta and zero-sugar Nimbu. ₹${PRODUCT.canPrice} a can, ₹${PRODUCT.cratePrice} for a mixed crate of 12.`
+const description = `BIJLI Energy is a 250 ml Indian energy drink with ${PRODUCT.caffeineMg} mg caffeine in Alphonso Mango, Guava Chilli, Kala Khatta and zero-sugar Nimbu. ₹${PRODUCT.canPrice} a can, ₹${PRODUCT.cratePrice} for a mixed crate of 12.`
 const ogImage = `${SITE_URL}/og.png`
 const org = { '@id': `${SITE_URL}/#organization` }
 
@@ -77,7 +77,7 @@ const jsonLd = {
       brand: org,
       image: [ogImage],
       category: 'Energy drink',
-      productGroupID: 'PATAKA-250',
+      productGroupID: 'BIJLI-250',
       variesBy: 'https://schema.org/name',
       additionalProperty: [
         { '@type': 'PropertyValue', name: 'Volume', value: PRODUCT.volumeMl, unitText: 'ml' },
@@ -89,7 +89,7 @@ const jsonLd = {
         '@type': 'Product',
         '@id': `${SITE_URL}/#${f.id}`,
         name: `${PRODUCT.name} ${f.name} ${PRODUCT.volumeMl} ml`,
-        sku: `PATAKA-250-${f.id.toUpperCase()}`,
+        sku: `BIJLI-250-${f.id.toUpperCase()}`,
         description: f.notes,
         image: [ogImage],
         nutrition: nutrition(f),
@@ -100,7 +100,7 @@ const jsonLd = {
       '@type': 'Product',
       '@id': `${SITE_URL}/#crate`,
       name: `${PRODUCT.name} mixed crate of ${PRODUCT.crateSize}`,
-      sku: 'PATAKA-CRATE-12',
+      sku: 'BIJLI-CRATE-12',
       description: `${PRODUCT.crateSize} cans of ${PRODUCT.volumeMl} ml in any mix of ${FLAVOURS.map((f) => f.name).join(', ')}.`,
       brand: org,
       image: [ogImage],
@@ -109,7 +109,7 @@ const jsonLd = {
     {
       '@type': 'HowTo',
       '@id': `${SITE_URL}/#order`,
-      name: 'How to order a mixed crate of PATAKA Energy',
+      name: 'How to order a mixed crate of BIJLI Energy',
       step: ORDER_STEPS.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text, url: `${SITE_URL}/#buy` })),
     },
     {
@@ -133,7 +133,7 @@ const head = `
     <meta property="og:image" content="${ogImage}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="PATAKA Energy cans in four flavours" />
+    <meta property="og:image:alt" content="BIJLI Energy cans in four flavours" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />

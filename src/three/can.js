@@ -194,7 +194,7 @@ function lidBump() {
   g.rotate(Math.PI / 2)
   g.fillText('RECYCLE ME', 0, -10.6 * k)
   g.font = `600 ${1.6 * k}px "Manrope Variable", Arial, sans-serif`
-  g.fillText('PATAKA · INDIA', 0, 13.2 * k)
+  g.fillText('BIJLI · INDIA', 0, 13.2 * k)
   g.restore()
   const t = new THREE.CanvasTexture(c)
   t.anisotropy = 4

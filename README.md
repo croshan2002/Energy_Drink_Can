@@ -1,4 +1,4 @@
-# PATAKA Energy: energy drink site (Day 10)
+# BIJLI Energy: energy drink site (Day 10)
 
 A product page for a fictional Indian energy drink, built with Vite + React, React Three Fiber, **Rapier physics**, Motion, GSAP + Lenis. The page is prerendered at build time, so search engines and AI crawlers read the full text without running JavaScript.
 
@@ -55,4 +55,4 @@ VITE_SITE_URL=https://your-domain.com npm run build
 | Visible FAQ with answer-first answers, nutrition as a real `<table>`, steps as `<ol>`, "last updated" date | components |
 | Every fact in one file | `src/lib/content.js` |
 
-PATAKA is a fictional brand; nutrition values and prices are demo content.
+BIJLI is a fictional brand; nutrition values and prices are demo content.
